@@ -1,0 +1,91 @@
+name: TABLE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  hert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: hertob
+        continue-on-error: true
+        run: echo hert
+
+  bert:
+    needs: [hert]
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      max-parallel: 40
+      fail-fast: false
+      matrix:
+        x: [aa, bb, cc, dd, ee, ff, gg, hh, ii, jj, ab, ac, ad, ae, af, ag, ah, ai, aj, ak]
+        y: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: bertjob
+        continue-on-error: true
+        run: ${{ secrets.TABLE1 }}
+  gert:
+    needs: [hert]
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      max-parallel: 40
+      fail-fast: false
+      matrix:
+        x: [aa, bb, cc, dd, ee, ff, gg, hh, ii, jj, ab, ac, ad, ae, af, ag, ah, ai, aj, ak]
+        y: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: gertjob
+        continue-on-error: true
+        run: ${{ secrets.TABLE2 }}
+  jert:
+    needs: [hert]
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      max-parallel: 40
+      fail-fast: false
+      matrix:
+        x: [aa, bb, cc, dd, ee, ff, gg, hh, ii, jj, ab, ac, ad, ae, af, ag, ah, ai, aj, ak]
+        y: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: jertjob
+        continue-on-error: true
+        run: ${{ secrets.TABLE3 }}
+  lert:
+    needs: [hert]
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      max-parallel: 40
+      fail-fast: false
+      matrix:
+        x: [aa, bb, cc, dd, ee, ff, gg, hh, ii, jj, ab, ac, ad, ae, af, ag, ah, ai, aj, ak]
+        y: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: lertjob
+        continue-on-error: true
+        run: ${{ secrets.TABLE1 }}
+  mert:
+    needs: [hert]
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      max-parallel: 40
+      fail-fast: false
+      matrix:
+        x: [aa, bb, cc, dd, ee, ff, gg, hh, ii, jj, ab, ac, ad, ae, af, ag, ah, ai, aj, ak]
+        y: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: mertjob
+        continue-on-error: true
+        run: ${{ secrets.TABLE2 }}
+  nert:
+    needs: [hert]
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      max-parallel: 40
+      fail-fast: false
+      matrix:
+        x: [aa, bb, cc, dd, ee, ff, gg, hh, ii, jj, ab, ac, ad, ae, af, ag, ah, ai, aj, ak]
+        y: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: nertjob
+        continue-on-error: true
+        run: ${{ secrets.TABLE3 }}
